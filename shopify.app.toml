@@ -1,0 +1,23 @@
+# The settings of the app at Shopify. Put in your own client_id and address,
+# then send them to Shopify with: shopify app deploy
+client_id = ""
+name = "Stock watch"
+application_url = "https://your-app.example.com"
+embedded = false
+
+[access_scopes]
+scopes = "read_products"
+
+[auth]
+redirect_urls = ["https://your-app.example.com/auth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://your-app.example.com/webhooks"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://your-app.example.com/webhooks"
